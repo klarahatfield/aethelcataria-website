@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>샵 · Aethel Cataria</title>
-<meta name="description" content="『에델 카타리아』 1권 텀블벅 펀딩과 씰 스티커, 엽서 등 에델 카타리아의 소품을 만나볼 수 있는 온라인 스토어 모음.">
+<meta name="description" content="『에델 카타리아』 에델 카타리아 공식 스토어와 텀블벅, 텐바이텐, 스토어팜, Etsy 등 온라인 판매처 모음.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aethel Cataria · 에델 카타리아">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="샵 · Aethel Cataria">
-<meta property="og:description" content="『에델 카타리아』 1권 텀블벅 펀딩과 씰 스티커, 엽서 등 에델 카타리아의 소품을 만나볼 수 있는 온라인 스토어 모음.">
+<meta property="og:description" content="『에델 카타리아』 에델 카타리아 공식 스토어와 텀블벅, 텐바이텐, 스토어팜, Etsy 등 온라인 판매처 모음.">
 <meta property="og:url" content="https://aethelcataria.com/shop.html">
 <meta property="og:image" content="https://aethelcataria.com/assets/images/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -64,6 +64,55 @@
     margin: 0 0 10px;
   }
   .shop-card .shop-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+  .store-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 22px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .product{
+    border: 1px solid rgba(212,175,106,.25);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.02);
+    display: flex;
+    flex-direction: column;
+  }
+  .product-img{
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212,175,106,.05);
+    color: var(--parchment-dim);
+    font-size: .8rem;
+  }
+  .product-img img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-body{ padding: 22px 22px 26px; display: flex; flex-direction: column; flex: 1; }
+  .product h3{
+    font-family: var(--font-display-kr);
+    font-weight: 400;
+    font-size: 1.08rem;
+    line-height: 1.5;
+    color: var(--parchment);
+    margin: 0 0 8px;
+  }
+  .product .desc{ color: var(--parchment-dim); font-size: .84rem; line-height: 1.65; margin: 0 0 16px; flex: 1; }
+  .product .price{ color: var(--gold); font-size: 1.2rem; margin: 0 0 4px; }
+  .product .ship{ color: var(--parchment-dim); font-size: .78rem; margin: 0 0 18px; }
+  .product .btn[aria-disabled="true"]{ opacity: .45; pointer-events: none; text-align: center; }
+  .store-note{ max-width: 960px; margin: 34px auto 0; color: var(--parchment-dim); font-size: .84rem; line-height: 1.8; text-align: center; }
+  .store-note a{ color: var(--gold); }
+
+  .shop-h{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.4rem; color: var(--parchment); text-align: center; margin: 0 0 8px; }
+  .shop-sub{ text-align: center; color: var(--parchment-dim); font-size: .86rem; margin: 0 0 28px; }
+</style>
+<style>
+  .store-footer{ max-width: 1100px; margin: 0 auto; padding: 24px 24px 10px; border-top: 1px solid rgba(212,175,106,.2); color: var(--parchment-dim); font-size: .78rem; line-height: 1.9; }
+  .store-footer strong{ color: var(--parchment); font-weight: 500; }
+  .store-footer a{ color: var(--parchment-dim); margin-right: 16px; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -97,10 +146,49 @@
     <p class="eyebrow">Shop</p>
     <h1>샵</h1>
     <p class="en">Where to find Aethel Cataria</p>
-    <p class="desc">정원에서 태어난 이야기들을, 아래 채널에서 만나보실 수 있어요.</p>
+    <p class="desc">공식 스토어에서 바로 만나보시거나, 아래 다른 판매처에서도 만나보실 수 있어요.</p>
   </section>
 
-  <section class="section" style="padding-top:20px">
+  <section class="section" id="store" style="padding-top:20px">
+    <h2 class="shop-h">공식 스토어</h2>
+    <p class="shop-sub">모든 상품 무료배송 · 결제 후 영업일 기준 최대 3~4일 이내 발송 · <a href="delivery-return.html" style="color:var(--gold)">배송·교환·환불 안내</a></p>
+    <div class="store-grid">
+      <article class="product">
+        <a class="product-img" href="store-wall-calendar.html"><img src="assets/images/store/상품이미지/2027/달력/벽걸이달력/1787378612544.png" alt="2027 달 위상 일러스트 벽걸이 캘린더" loading="lazy"></a>
+        <div class="product-body">
+          <h3>약초사 고양이 바바의 2027 달 위상 일러스트 벽걸이 캘린더</h3>
+          <p class="price">28,000원</p>
+          <p class="ship">무료배송 · 우체국택배</p>
+          <a class="btn btn-outline" href="store-wall-calendar.html" style="text-align:center;margin-bottom:10px">상세 보기</a>
+          <a class="btn btn-gold" aria-disabled="true" role="link">결제 준비 중</a>
+        </div>
+      </article>
+      <article class="product">
+        <a class="product-img" href="store-desk-calendar.html"><img src="assets/images/store/상품이미지/2027/달력/탁상달력/4_추가이미지_달력면목업.jpg" alt="2027 달 위상 일러스트 탁상 캘린더" loading="lazy"></a>
+        <div class="product-body">
+          <h3>약초사 고양이 바바의 2027 달 위상 일러스트 캘린더 (탁상)</h3>
+          <p class="price">17,000원</p>
+          <p class="ship">무료배송 · 우체국택배</p>
+          <a class="btn btn-outline" href="store-desk-calendar.html" style="text-align:center;margin-bottom:10px">상세 보기</a>
+          <a class="btn btn-gold" aria-disabled="true" role="link">결제 준비 중</a>
+        </div>
+      </article>
+      <article class="product">
+        <a class="product-img" href="store-diary.html"><img src="assets/images/store/상품이미지/2027/다이어리/다이어리목업.jpg" alt="[2027] 별의 약초도감 다이어리" loading="lazy"></a>
+        <div class="product-body">
+          <h3>[2027] 별의 약초도감 다이어리</h3>
+          <p class="price">35,000원</p>
+          <p class="ship">무료배송 · 우체국택배</p>
+          <a class="btn btn-outline" href="store-diary.html" style="text-align:center;margin-bottom:10px">상세 보기</a>
+          <a class="btn btn-gold" aria-disabled="true" role="link">결제 준비 중</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="other" style="padding-top:20px">
+    <h2 class="shop-h">다른 곳에서도 만나보세요</h2>
+    <p class="shop-sub">다른 판매처의 교환·반품은 각 판매처 규정을 따릅니다.</p>
     <div class="shop-grid">
       <div class="shop-card is-feature">
         <p class="shop-kicker" data-live="Tumblbug · 펀딩 진행 중 (12월 25일까지)" data-ended="Tumblbug · 펀딩 마감">Tumblbug · 11월 20일(금) 오후 6시 오픈</p>
@@ -110,12 +198,6 @@
           <a class="btn btn-gold" href="https://tum.bg/da9RQI" target="_blank" rel="noopener" data-live="텀블벅에서 후원하기" data-ended="텀블벅 프로젝트 보기">텀블벅에서 알림 신청하기</a>
           <a class="btn btn-outline" href="book.html">책 소개 보기</a>
         </div>
-      </div>
-      <div class="shop-card">
-        <p class="shop-kicker">Official Store · 오픈 준비 중</p>
-        <h3>공식 스토어</h3>
-        <p>2027 달 위상 캘린더와 별의 약초도감 다이어리를 에델 카타리아 공식 스토어에서 만나보세요.</p>
-        <a class="btn btn-gold" href="store.html">공식 스토어 보기</a>
       </div>
       <div class="shop-card">
         <h3>텐바이텐</h3>
@@ -162,11 +244,7 @@
         <h5>Shop</h5>
         <ul>
           <li><a href="shop.html">스토어 보기</a></li>
-          <li><a href="store.html">공식 스토어</a></li>
           <li><a href="wholesale.html">도매·협업 안내</a></li>
-          <li><a href="delivery-return.html">배송·교환·환불 안내</a></li>
-          <li><a href="terms.html">이용약관</a></li>
-          <li><a href="privacy.html">개인정보처리방침</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -193,11 +271,17 @@
       </div>
     </div>
   </div>
+  <div class="store-footer">
+    <strong>에델카타리아 공식 스토어</strong><br>
+    상호 에델카타리아 · 대표자 김민희 · 사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호<br>
+    사업장 서울특별시 강북구 한천로159길 8 (래미안수유아파트) 103-404 · 전화 010-5947-0297 · 이메일 hello@aethelcataria.com<br>
+    <a href="delivery-return.html">배송·교환·환불 안내</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a>
+  </div>
   <div class="footer-base">
     <span>© Aethel Cataria · 에델 카타리아</span>
     <span>Story &amp; art direction by Klara</span>
   </div>
-  <div class="footer-legal">상호 에델카타리아 · 대표자 김민희 · 사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호 · 출판사 신고번호 제2026-000040호 · 사업장 서울특별시 강북구 한천로159길 8 (래미안수유아파트) 103-404 · 전화 010-5947-0297 · hello@aethelcataria.com</div>
+  <div class="footer-legal">사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호 · 출판사 신고번호 제2026-000040호</div>
 </footer>
 
 <script data-goatcounter="https://aethelcataria.goatcounter.com/count"
