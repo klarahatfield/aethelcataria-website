@@ -70,7 +70,12 @@
           <table>
             <tr><th>상품명</th><td>[2027] 별의 약초도감 다이어리</td></tr>
             <tr><th>판매가</th><td>35,000원</td></tr>
-            <tr><th>구성</th><td>총 148쪽</td></tr>
+            <tr><th>제품명</th><td>Star Herbarium Diary 2027 · 별의 약초도감 다이어리</td></tr>
+            <tr><th>크기</th><td>내지 148 × 210mm (A5)<br>겉 크기 약 155 × 216mm</td></tr>
+            <tr><th>쪽수</th><td>148쪽</td></tr>
+            <tr><th>내지</th><td>모조지 미색 100g · 전면 컬러 인쇄</td></tr>
+            <tr><th>제본</th><td>하드커버 양장</td></tr>
+            <tr><th>사용 기간</th><td>2027년 1월 – 12월 (날짜형)</td></tr>
             <tr><th>배송</th><td>우체국택배, 무료배송</td></tr>
             <tr><th>교환·반품</th><td><a href="delivery-return.html">배송·교환·환불 안내</a> 참고</td></tr>
           </table>
@@ -129,6 +134,21 @@
 
 <script data-goatcounter="https://aethelcataria.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+  var ex=['jpg','png','jpeg','webp'];
+  document.querySelectorAll('.pd img').forEach(function(im){
+    im.addEventListener('error',function(){
+      var m=im.getAttribute('src').match(/^(.*)\.(\w+)$/);
+      if(!m) return;
+      var t=(im.dataset.t||m[2].toLowerCase()).split(',');
+      var n=ex.filter(function(e){return t.indexOf(e)<0})[0];
+      if(n){ t.push(n); im.dataset.t=t.join(','); im.src=m[1]+'.'+n; }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
