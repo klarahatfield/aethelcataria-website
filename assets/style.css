@@ -670,7 +670,7 @@ html[lang="ko"] .tb-popup-cta{ letter-spacing: .02em; }
 /* ---------- contact / footer ---------- */
 .site-footer{
   border-top: 1px solid rgba(212,175,106,.22);
-  padding: 60px var(--edge) 40px;
+  padding: 38px var(--edge) 28px;
 }
 .footer-inner{
   max-width: var(--max);
@@ -725,8 +725,8 @@ html[lang="ko"] .tb-popup-cta{ letter-spacing: .02em; }
 .footer-col a:hover{ color: var(--gold); }
 .footer-base{
   max-width: var(--max);
-  margin: 50px auto 0;
-  padding-top: 22px;
+  margin: 30px auto 0;
+  padding-top: 18px;
   border-top: 1px solid rgba(212,175,106,.12);
   font-family: var(--font-mono);
   font-size: .7rem;
