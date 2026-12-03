@@ -1,0 +1,42 @@
+{
+  "_note": "2026 국제통상요금표 · 항공소형포장물(미국). 접수 전 우체국에서 현재 요금과 별도 수수료(등기 등)를 확인하세요.",
+  "service": "항공소형포장물",
+  "currency": "KRW",
+  "maxWeightG": 2000,
+  "countries": {
+    "US": {
+      "name": "미국",
+      "brackets": [
+        { "maxG": 100,  "krw": 8410 },
+        { "maxG": 200,  "krw": 9420 },
+        { "maxG": 300,  "krw": 10430 },
+        { "maxG": 400,  "krw": 11440 },
+        { "maxG": 500,  "krw": 13490 },
+        { "maxG": 600,  "krw": 14440 },
+        { "maxG": 700,  "krw": 15390 },
+        { "maxG": 800,  "krw": 16340 },
+        { "maxG": 900,  "krw": 17290 },
+        { "maxG": 1000, "krw": 18230 },
+        { "maxG": 1100, "krw": 20130 },
+        { "maxG": 1200, "krw": 21430 },
+        { "maxG": 1300, "krw": 22730 },
+        { "maxG": 1400, "krw": 24030 },
+        { "maxG": 1500, "krw": 24910 },
+        { "maxG": 1600, "krw": 26210 },
+        { "maxG": 1700, "krw": 28110 },
+        { "maxG": 1800, "krw": 30010 },
+        { "maxG": 1900, "krw": 31910 },
+        { "maxG": 2000, "krw": 33810 }
+      ]
+    }
+  },
+  "_todo": "아래 값은 직접 채워야 합니다. null이면 계산이 중단됩니다.",
+  "krwPerUsd": null,
+  "bufferRate": 0.03,
+  "packagingG": null,
+  "productWeightsG": {
+    "wall-calendar": null,
+    "desk-calendar": null,
+    "diary": null
+  }
+}
