@@ -110,9 +110,11 @@
   .shop-sub{ text-align: center; color: var(--parchment-dim); font-size: .86rem; margin: 0 0 28px; }
 </style>
 <style>
-  .footer-base.store-footer{ display: block; text-align: left; font-family: inherit; font-size: .8rem; line-height: 1.9; letter-spacing: normal; text-transform: none; color: var(--parchment-dim); margin-top: 0; padding-top: 48px; padding-bottom: 36px; border-top: 0; border-bottom: 1px solid rgba(212,175,106,.2); }
+  .footer-base.store-footer{ display: block; text-align: left; font-family: inherit; font-size: .8rem; line-height: 1.9; letter-spacing: normal; text-transform: none; color: var(--parchment-dim); }
   .footer-base.store-footer strong{ color: var(--parchment); font-weight: 500; }
   .footer-base.store-footer a{ color: var(--parchment-dim); margin-right: 18px; text-decoration: underline; text-underline-offset: 3px; }
+  .footer-base.store-footer + .footer-base{ margin-top: 0; }
+  .nocopy, .store-footer{ -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 </style>
 </head>
 <body>
@@ -225,14 +227,6 @@
 </main>
 
 <footer class="site-footer" id="contact">
-  <div class="footer-base store-footer">
-    <div>
-      <strong>에델카타리아 공식 스토어</strong><br>
-      상호 에델카타리아 · 대표자 김민희 · 사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호 · 출판사 신고번호 제2026-000040호<br>
-      사업장 서울특별시 강북구 한천로159길 8 (래미안수유아파트) 103-404 · 전화 010-5947-0297 · 이메일 hello@aethelcataria.com<br>
-      <a href="delivery-return.html">배송·교환·환불 안내</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a>
-    </div>
-  </div>
   <div class="footer-inner">
     <div class="footer-cta">
       <h2>이야기가 더 궁금하신가요?</h2>
@@ -279,6 +273,14 @@
       </div>
     </div>
   </div>
+  <div class="footer-base store-footer">
+    <div>
+      <strong>에델카타리아 공식 스토어</strong><br>
+      상호 에델카타리아 · 대표자 김민희 · 사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호 · 출판사 신고번호 제2026-000040호<br>
+      사업장 서울특별시 강북구 한천로159길 8 (래미안수유아파트) 103-404 · 전화 010-5947-0297 · 이메일 hello@aethelcataria.com<br>
+      <a href="delivery-return.html">배송·교환·환불 안내</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
   <div class="footer-base">
     <span>© Aethel Cataria · 에델 카타리아</span>
     <span>Story &amp; art direction by Klara</span>
@@ -295,6 +297,14 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.27 4.66 6.67l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.53.06 1.07.1 1.62.1 5.52 0 10-3.54 10-7.88S17.52 3 12 3z"/></svg>
   <span>카카오톡 문의</span>
 </a>
+
+<script>
+document.querySelectorAll('.nocopy, .store-footer').forEach(function(el){
+  ['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(ev){
+    el.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+});
+</script>
 
 </body>
 </html>
