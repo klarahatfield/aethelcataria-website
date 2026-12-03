@@ -41,7 +41,8 @@
   .co input[type=text], .co input[type=tel], .co input[type=email]{ width: 100%; box-sizing: border-box; padding: 11px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; color: var(--parchment); font: inherit; }
   .co .row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(212,175,106,.15); color: var(--parchment-dim); font-size: .9rem; }
   .co .row b{ color: var(--parchment); font-weight: 400; }
-  .co select{ background: rgba(255,255,255,.04); color: var(--parchment); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; padding: 7px 10px; font: inherit; }
+  .co select option{ background:#1c1e2f; color:#f3ead8; }
+  .co select{ color-scheme: dark; background: rgba(255,255,255,.04); color: var(--parchment); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; padding: 7px 10px; font: inherit; }
   .co .total{ display: flex; justify-content: space-between; margin: 18px 0 4px; color: var(--parchment); font-size: 1.1rem; }
   .co .total span:last-child{ color: var(--gold); }
   .co .agree{ display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; color: var(--parchment-dim); font-size: .84rem; line-height: 1.6; }
@@ -244,6 +245,7 @@ $("pay").addEventListener("click", function () {
   var items = selected();
   if (!items.length) return say("주문할 상품을 선택해 주세요.", true);
   if (!$("agree").checked) return say("약관에 동의해 주세요.", true);
+  if (!/^\d{5}$/.test($("zip").value.trim())) return say("우편번호는 숫자 5자리로 입력해 주세요. (예: 01234)", true);
   var btn = $("pay"); btn.disabled = true; say("주문을 만들고 있어요…");
   var customer = { name: $("name").value, phone: $("phone").value, email: $("email").value };
   post("/api/orders", {
