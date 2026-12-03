@@ -41,6 +41,11 @@
   .co input[type=text], .co input[type=tel], .co input[type=email]{ width: 100%; box-sizing: border-box; padding: 11px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; color: var(--parchment); font: inherit; }
   .co .row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(212,175,106,.15); color: var(--parchment-dim); font-size: .9rem; }
   .co .row b{ color: var(--parchment); font-weight: 400; }
+  .zip-row{ display:flex; gap:8px; }
+  .zip-row input{ flex:1; min-width:0; }
+  .addr-btn{ flex:none; padding:0 18px; border:1px solid rgba(212,175,106,.5); background:transparent; color:var(--gold, #d4af6a); border-radius:6px; font:inherit; cursor:pointer; }
+  .addr-btn:hover{ background:rgba(212,175,106,.12); }
+  .co input[readonly]{ cursor:pointer; }
   .co select option{ background:#1c1e2f; color:#f3ead8; }
   .co select{ color-scheme: dark; background: rgba(255,255,255,.04); color: var(--parchment); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; padding: 7px 10px; font: inherit; }
   .co .total{ display: flex; justify-content: space-between; margin: 18px 0 4px; color: var(--parchment); font-size: 1.1rem; }
@@ -91,8 +96,9 @@
       <label for="email">이메일 (주문 확인 메일을 보내 드려요)</label><input id="email" type="email" autocomplete="email">
 
       <h2>배송 정보 (대한민국)</h2>
-      <label for="zip">우편번호</label><input id="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code">
-      <label for="addr1">주소</label><input id="addr1" type="text" autocomplete="address-line1">
+      <label for="zip">우편번호</label>
+      <div class="zip-row"><input id="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" readonly placeholder="주소 검색을 눌러주세요"><button type="button" id="addr-search" class="addr-btn">주소 검색</button></div>
+      <label for="addr1">주소</label><input id="addr1" type="text" autocomplete="address-line1" readonly placeholder="주소 검색으로 입력됩니다">
       <label for="addr2">상세 주소</label><input id="addr2" type="text" autocomplete="address-line2">
       <label for="memo">배송 요청사항 (선택)</label><input id="memo" type="text">
 
@@ -198,6 +204,7 @@ document.querySelectorAll('.nocopy, .store-footer').forEach(function(el){
 });
 </script>
 
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
 // ▼ 배포 전에 직접 채우는 값 (포트원 콘솔 > 연동 정보, Cloudflare Worker 주소)
 var CONFIG = {
@@ -240,6 +247,22 @@ function complete(orderId) {
     else say(r.error || "결제 확인에 실패했어요. 문의해 주세요. 주문번호: " + orderId, true);
   });
 }
+
+
+// 주소 검색 (다음 우편번호 서비스)
+(function () {
+  function openSearch() {
+    if (!window.daum || !daum.Postcode) { say("주소 검색을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); return; }
+    new daum.Postcode({
+      oncomplete: function (d) {
+        var addr = d.userSelectedType === "R" ? d.roadAddress : d.jibunAddress;
+        if (d.userSelectedType === "R" && d.buildingName && d.apartment === "Y") addr += " (" + d.buildingName + ")";
+        $("zip").value = d.zonecode; $("addr1").value = addr; $("addr2").focus();
+      }
+    }).open();
+  }
+  ["addr-search", "zip", "addr1"].forEach(function (id) { $(id).addEventListener("click", openSearch); });
+})();
 
 $("pay").addEventListener("click", function () {
   var items = selected();
