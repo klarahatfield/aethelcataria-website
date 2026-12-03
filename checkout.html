@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문서 · Aethel Cataria</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261107b">
+<style>
+  .pd{ max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .pd-back{ display: inline-block; margin: 8px 0 22px; color: var(--parchment-dim); font-size: .84rem; text-decoration: none; }
+  .pd-top{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 32px; align-items: start; }
+  .pd-main-img img{ width: 100%; display: block; border-radius: 10px; border: 1px solid rgba(212,175,106,.25); }
+  .pd-info h1{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.5rem; line-height: 1.5; color: var(--parchment); margin: 0 0 12px; }
+  .pd-price{ color: var(--gold); font-size: 1.5rem; margin: 0 0 4px; }
+  .pd-ship{ color: var(--parchment-dim); font-size: .84rem; margin: 0 0 22px; }
+  .pd-info .btn[aria-disabled="true"]{ opacity: .45; pointer-events: none; text-align: center; }
+  .pd table{ width: 100%; border-collapse: collapse; margin: 26px 0 0; }
+  .pd th, .pd td{ text-align: left; vertical-align: top; padding: 11px 12px; font-size: .88rem; line-height: 1.7; color: var(--parchment-dim); border-bottom: 1px solid rgba(212,175,106,.18); }
+  .pd th{ color: var(--parchment); font-weight: 500; width: 30%; }
+  .pd-detail{ max-width: 760px; margin: 56px auto 0; }
+  .pd-detail h2{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.2rem; color: var(--gold); margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,106,.25); }
+  .pd-detail img{ width: 100%; height: auto; display: block; margin: 0 auto; }
+  .pd-note{ max-width: 760px; margin: 36px auto 0; text-align: center; color: var(--parchment-dim); font-size: .84rem; line-height: 1.8; }
+  .pd-note a{ color: var(--gold); }
+</style>
+<style>
+  .footer-base.store-footer{ display: block; text-align: left; font-family: inherit; font-size: .8rem; line-height: 1.9; letter-spacing: normal; text-transform: none; color: var(--parchment-dim); }
+  .footer-base.store-footer strong{ color: var(--parchment); font-weight: 500; }
+  .footer-base.store-footer a{ color: var(--parchment-dim); margin-right: 18px; text-decoration: underline; text-underline-offset: 3px; }
+  .footer-base.store-footer + .footer-base{ margin-top: 0; }
+  .nocopy, .store-footer{ -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+</style>
+<style>
+  .co{ max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  .co h2{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.15rem; color: var(--gold); margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,106,.25); }
+  .co label{ display: block; color: var(--parchment-dim); font-size: .84rem; margin: 14px 0 6px; }
+  .co input[type=text], .co input[type=tel], .co input[type=email]{ width: 100%; box-sizing: border-box; padding: 11px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; color: var(--parchment); font: inherit; }
+  .co .row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(212,175,106,.15); color: var(--parchment-dim); font-size: .9rem; }
+  .co .row b{ color: var(--parchment); font-weight: 400; }
+  .co select{ background: rgba(255,255,255,.04); color: var(--parchment); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; padding: 7px 10px; font: inherit; }
+  .co .total{ display: flex; justify-content: space-between; margin: 18px 0 4px; color: var(--parchment); font-size: 1.1rem; }
+  .co .total span:last-child{ color: var(--gold); }
+  .co .agree{ display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; color: var(--parchment-dim); font-size: .84rem; line-height: 1.6; }
+  .co .agree a{ color: var(--gold); }
+  .co button.btn{ width: 100%; margin-top: 22px; cursor: pointer; }
+  .co button.btn[disabled]{ opacity: .5; cursor: default; }
+  #msg{ margin-top: 16px; font-size: .9rem; line-height: 1.7; text-align: center; color: var(--parchment); }
+  #msg.err{ color: #e8a0a0; }
+</style>
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand-mark">
+      <span class="en">Aethel&nbsp;Cataria</span>
+      <span class="kr">에델 카타리아</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="world.html">세계관</a>
+      <a href="works.html">작품</a>
+      <a href="book.html">책</a>
+      <a href="shop.html" aria-current="page">샵</a>
+      <a href="mailto:hello@aethelcataria.com?subject=%5B%EC%97%90%EB%8D%B8%EC%B9%B4%ED%83%80%EB%A6%AC%EC%95%84%5D%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <p class="eyebrow">Checkout</p>
+    <h1>주문서</h1>
+    <p class="desc">회원가입 없이 주문하실 수 있어요. 모든 상품은 무료배송입니다.</p>
+  </section>
+  <section class="section" style="padding-top:10px">
+    <div class="co">
+      <h2>주문 상품</h2>
+      <div id="items"></div>
+      <div class="total"><span>결제 금액</span><span id="total">0원</span></div>
+
+      <h2>주문자 정보</h2>
+      <label for="name">이름</label><input id="name" type="text" autocomplete="name">
+      <label for="phone">연락처</label><input id="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel">
+      <label for="email">이메일 (주문 확인 메일을 보내 드려요)</label><input id="email" type="email" autocomplete="email">
+
+      <h2>배송 정보 (대한민국)</h2>
+      <label for="zip">우편번호</label><input id="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+      <label for="addr1">주소</label><input id="addr1" type="text" autocomplete="address-line1">
+      <label for="addr2">상세 주소</label><input id="addr2" type="text" autocomplete="address-line2">
+      <label for="memo">배송 요청사항 (선택)</label><input id="memo" type="text">
+
+      <h2>약관 동의</h2>
+      <label class="agree"><input id="agree" type="checkbox"><span><a href="terms.html" target="_blank" rel="noopener">이용약관</a>, <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a>, <a href="delivery-return.html" target="_blank" rel="noopener">배송·교환·환불 안내</a>에 동의합니다.</span></label>
+
+      <button id="pay" class="btn btn-gold" type="button">결제하기</button>
+      <p id="msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-cta">
+      <h2>이야기가 더 궁금하신가요?</h2>
+      <p class="footer-sub">1권 출간과 텀블벅 펀딩, 새 굿즈 소식을 가장 먼저 보내 드려요.</p>
+      <a class="btn btn-gold" href="https://page.stibee.com/subscriptions/526377" target="_blank" rel="noopener">소식 받아 보기</a>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="world.html">세계관</a></li>
+          <li><a href="works.html">작품</a></li>
+          <li><a href="citizen.html">정원 주민 등록하기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="shop.html">스토어 보기</a></li>
+          <li><a href="wholesale.html">도매·협업 안내</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a></li>
+          <li><a href="https://pf.kakao.com/_YXvxaX" target="_blank" rel="noopener">카카오톡 채널</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Follow</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/aethel.cataria/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tumblbug.com/u/herbalist-cat-garden" target="_blank" rel="noopener">Tumblbug</a></li>
+          <li><a href="https://klarahatfield.itch.io/herbalist-cat-garden" target="_blank" rel="noopener">itch.io</a></li>
+          <li><a href="https://www.deviantart.com/klarahatfield/" target="_blank" rel="noopener">DeviantArt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Press</h5>
+        <ul>
+          <li><a href="assets/docs/aethelcataria-brand-intro.pdf" target="_blank" rel="noopener">브랜드 소개서 (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base store-footer">
+    <div>
+      <strong>에델카타리아 공식 스토어</strong><br>
+      상호 에델카타리아 · 대표자 김민희 · 사업자등록번호 631-06-03216 · 통신판매업 신고번호 제2026-서울강북-0686호 · 출판사 신고번호 제2026-000040호<br>
+      사업장 서울특별시 강북구 한천로159길 8 (래미안수유아파트) 103-404 · 전화 010-5947-0297 · 이메일 hello@aethelcataria.com<br>
+      <a href="delivery-return.html">배송·교환·환불 안내</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© Aethel Cataria · 에델 카타리아</span>
+    <span>Story &amp; art direction by Klara</span>
+  </div>
+</footer>
+
+<script data-goatcounter="https://aethelcataria.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+  var ex=['jpg','png','jpeg','webp','JPG','PNG','JPEG','WEBP','gif','jfif','avif','bmp'];
+  document.querySelectorAll('.pd img').forEach(function(im){
+    im.addEventListener('error',function(){
+      var m=im.getAttribute('src').match(/^(.*)\.(\w+)$/);
+      if(!m) return;
+      var t=(im.dataset.t||m[2].toLowerCase()).split(',');
+      var n=ex.filter(function(e){return t.indexOf(e)<0})[0];
+      if(n){ t.push(n); im.dataset.t=t.join(','); im.src=m[1]+'.'+n; }
+    });
+  });
+})();
+</script>
+
+<!-- 카카오톡 채널 채팅 버튼 -->
+<a class="kakao-float" href="https://pf.kakao.com/_YXvxaX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 문의하기">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.27 4.66 6.67l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.53.06 1.07.1 1.62.1 5.52 0 10-3.54 10-7.88S17.52 3 12 3z"/></svg>
+  <span>카카오톡 문의</span>
+</a>
+
+<script>
+document.querySelectorAll('.nocopy, .store-footer').forEach(function(el){
+  ['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(ev){
+    el.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+});
+</script>
+
+<script>
+// ▼ 배포 전에 직접 채우는 값 (포트원 콘솔 > 연동 정보, Cloudflare Worker 주소)
+var CONFIG = {
+  api: "https://aethelcataria-shop-api.aethelcataria.workers.dev",
+  storeId: "store-70377d26-d948-4f65-b831-aec802856066",
+  channelKey: "channel-key-a149293f-79ac-4bea-bcf3-c1fe4cba0bd1"
+};
+var PRODUCTS = [
+  { id: "wall-calendar", name: "2027 달 위상 일러스트 벽걸이 캘린더", price: 28000 },
+  { id: "desk-calendar", name: "2027 달 위상 일러스트 탁상 캘린더", price: 17000 },
+  { id: "diary", name: "[2027] 별의 약초도감 다이어리", price: 35000 }
+];
+var $ = function (id) { return document.getElementById(id); };
+var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
+var pre = new URLSearchParams(location.search);
+
+$("items").innerHTML = PRODUCTS.map(function (p) {
+  var opts = ""; for (var i = 0; i <= 10; i++) opts += '<option value="' + i + '"' + (pre.get("item") === p.id && i === 1 ? " selected" : "") + ">" + i + "</option>";
+  return '<div class="row"><b>' + p.name + "<br><small>" + won(p.price) + '</small></b><select id="q-' + p.id + '">' + opts + "</select></div>";
+}).join("");
+
+function selected() {
+  return PRODUCTS.map(function (p) { return { id: p.id, qty: +$("q-" + p.id).value }; }).filter(function (i) { return i.qty > 0; });
+}
+function refresh() {
+  var t = 0; selected().forEach(function (i) { t += PRODUCTS.find(function (p) { return p.id === i.id; }).price * i.qty; });
+  $("total").textContent = won(t); // 표시용입니다. 실제 결제 금액은 서버가 계산합니다.
+}
+$("items").addEventListener("change", refresh); refresh();
+
+function say(text, isErr) { $("msg").textContent = text; $("msg").className = isErr ? "err" : ""; }
+function post(path, body) {
+  return fetch(CONFIG.api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); });
+}
+function complete(orderId) {
+  say("결제를 확인하고 있어요…");
+  return post("/api/orders/complete", { orderId: orderId }).then(function (r) {
+    if (r.ok) { say("주문이 완료되었어요. 주문번호: " + orderId + " (주문 확인 메일을 보내 드려요)"); $("pay").style.display = "none"; }
+    else say(r.error || "결제 확인에 실패했어요. 문의해 주세요. 주문번호: " + orderId, true);
+  });
+}
+
+$("pay").addEventListener("click", function () {
+  var items = selected();
+  if (!items.length) return say("주문할 상품을 선택해 주세요.", true);
+  if (!$("agree").checked) return say("약관에 동의해 주세요.", true);
+  var btn = $("pay"); btn.disabled = true; say("주문을 만들고 있어요…");
+  var customer = { name: $("name").value, phone: $("phone").value, email: $("email").value };
+  post("/api/orders", {
+    items: items, agree: true, customer: customer,
+    shipping: { zip: $("zip").value, addr1: $("addr1").value, addr2: $("addr2").value, memo: $("memo").value }
+  }).then(function (o) {
+    if (!o.ok) throw new Error(o.error);
+    return PortOne.requestPayment({
+      storeId: CONFIG.storeId, channelKey: CONFIG.channelKey,
+      paymentId: o.orderId, orderName: o.orderName, totalAmount: o.total,
+      currency: "CURRENCY_KRW", payMethod: "CARD",
+      customer: { fullName: customer.name, phoneNumber: customer.phone, email: customer.email },
+      redirectUrl: location.origin + location.pathname
+    }).then(function (res) {
+      if (res && res.code !== undefined) throw new Error(res.message || "결제가 취소되었어요.");
+      return complete(o.orderId);
+    });
+  }).catch(function (e) { say(e.message || "문제가 생겼어요. 다시 시도해 주세요.", true); })
+    .then(function () { btn.disabled = false; });
+});
+
+// 모바일 결제창에서 돌아온 경우
+if (pre.get("paymentId")) {
+  if (pre.get("code")) say(pre.get("message") || "결제가 취소되었어요.", true);
+  else complete(pre.get("paymentId"));
+}
+</script>
+
+</body>
+</html>
