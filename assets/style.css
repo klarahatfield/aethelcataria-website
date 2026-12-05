@@ -991,3 +991,12 @@ html[lang="ko"] .tb-popup-cta{ letter-spacing: .02em; }
   .hero .lede{ margin-top: 28px; }
   .hero-video video{ opacity: .7; }
 }
+
+/* ---------- 한글 줄바꿈: 단어 단위로 끊고, 마지막 줄에 한 단어만 남지 않게 (2026-12) ---------- */
+html:lang(ko) p, html:lang(ko) li, html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3, html:lang(ko) h4,
+html:lang(ko) td, html:lang(ko) th, html:lang(ko) figcaption, html:lang(ko) .tagline, html:lang(ko) .lede{
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:lang(ko) p, html:lang(ko) li{ text-wrap: pretty; }
+html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3{ text-wrap: balance; }
