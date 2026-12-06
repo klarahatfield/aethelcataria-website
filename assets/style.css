@@ -1000,3 +1000,18 @@ html:lang(ko) td, html:lang(ko) th, html:lang(ko) figcaption, html:lang(ko) .tag
 }
 html:lang(ko) p, html:lang(ko) li{ text-wrap: pretty; }
 html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3{ text-wrap: balance; }
+
+/* ---------- 사업자 정보 푸터 (전 페이지 공통) ---------- */
+.footer-base.store-footer{
+  display: block;
+  text-align: left;
+  font-family: inherit;
+  font-size: .8rem;
+  line-height: 1.9;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--parchment-dim);
+}
+.footer-base.store-footer strong{ color: var(--parchment); font-weight: 500; }
+.footer-base.store-footer a{ color: var(--parchment-dim); margin-right: 18px; text-decoration: underline; text-underline-offset: 3px; }
+.footer-base.store-footer + .footer-base{ margin-top: 0; }
