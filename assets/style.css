@@ -1014,4 +1014,5 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3{ text-wrap: balance; }
 }
 .footer-base.store-footer strong{ color: var(--parchment); font-weight: 500; }
 .footer-base.store-footer a{ color: var(--parchment-dim); margin-right: 18px; text-decoration: underline; text-underline-offset: 3px; }
+.footer-base.store-footer a.ftc{ margin-right: 0; }
 .footer-base.store-footer + .footer-base{ margin-top: 0; }
