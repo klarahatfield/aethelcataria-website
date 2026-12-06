@@ -230,7 +230,11 @@ document.querySelectorAll('.nocopy, .store-footer').forEach(function(el){
 var CONFIG = {
   api: "https://aethelcataria-shop-api.aethelcataria.workers.dev",
   storeId: "store-70377d26-d948-4f65-b831-aec802856066",
-  channelKey: "channel-key-a149293f-79ac-4bea-bcf3-c1fe4cba0bd1"
+  // 평소에는 KG이니시스를 씁니다. 주소 끝에 ?pg=kicc 를 붙이면 이지페이 결제창이 열립니다. (심사·테스트용)
+  channels: {
+    inicis: "channel-key-a149293f-79ac-4bea-bcf3-c1fe4cba0bd1",
+    kicc: "channel-key-92522fdd-b64c-4360-b532-c82218212c16"
+  }
 };
 var PRODUCTS = [
   { id: "wall-calendar", name: "2027 달 위상 일러스트 벽걸이 캘린더", price: 28000 },
@@ -240,6 +244,8 @@ var PRODUCTS = [
 var $ = function (id) { return document.getElementById(id); };
 var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
 var pre = new URLSearchParams(location.search);
+var PG = pre.get("pg") === "kicc" ? "kicc" : "inicis";
+CONFIG.channelKey = CONFIG.channels[PG];
 
 $("items").innerHTML = PRODUCTS.map(function (p) {
   var opts = ""; for (var i = 0; i <= 10; i++) opts += '<option value="' + i + '"' + (pre.get("item") === p.id && i === 1 ? " selected" : "") + ">" + i + "</option>";
@@ -301,7 +307,11 @@ var HINTS = {
   VIRTUAL_ACCOUNT: "주문자 전용 입금 계좌를 발급해 드려요. 발급 후 72시간 안에 입금해 주세요. 입금이 확인되면 발송을 준비합니다."
 };
 function payMethod() { return document.querySelector('input[name="paymethod"]:checked').value; }
-function hint() { $("pay-hint").textContent = HINTS[payMethod()] || ""; }
+function hint() {
+  var h = HINTS[payMethod()] || "";
+  if (PG === "kicc") h = (h ? h + " " : "") + "(이지페이 결제창으로 열립니다.)";
+  $("pay-hint").textContent = h;
+}
 document.querySelectorAll('input[name="paymethod"]').forEach(function (el) { el.addEventListener("change", hint); });
 hint();
 
