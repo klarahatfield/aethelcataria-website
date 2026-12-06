@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Aethel Cataria</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261107b">
+<style>
+  .co{ max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  .co h2{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.15rem; color: var(--gold); margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,106,.25); }
+  .co label{ display: block; color: var(--parchment-dim); font-size: .84rem; margin: 14px 0 6px; }
+  .co input[type=text], .co input[type=tel], .co input[type=email], .co select{ width: 100%; box-sizing: border-box; padding: 11px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,106,.3); border-radius: 6px; color: var(--parchment); font: inherit; }
+  .co select{ color-scheme: dark; }
+  .co select option{ background: #1c1e2f; color: #f3ead8; }
+  .co .two{ display: flex; gap: 12px; }
+  .co .two > div{ flex: 1; min-width: 0; }
+  .co .row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(212,175,106,.15); color: var(--parchment-dim); font-size: .9rem; }
+  .co .row b{ color: var(--parchment); font-weight: 400; }
+  .co .row select{ width: auto; padding: 7px 10px; }
+  .co .sum{ display: flex; justify-content: space-between; margin: 12px 0 0; color: var(--parchment-dim); font-size: .88rem; }
+  .co .total{ display: flex; justify-content: space-between; margin: 14px 0 4px; padding-top: 12px; border-top: 1px solid rgba(212,175,106,.25); color: var(--parchment); font-size: 1.1rem; }
+  .co .total span:last-child{ color: var(--gold); }
+  .co .agree{ display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; color: var(--parchment-dim); font-size: .84rem; line-height: 1.6; }
+  .co .agree a{ color: var(--gold); }
+  .co button.btn{ width: 100%; margin-top: 22px; cursor: pointer; justify-content: center; }
+  .co button.btn[disabled]{ opacity: .5; cursor: default; }
+  #msg{ margin-top: 16px; font-size: .9rem; line-height: 1.7; text-align: center; color: var(--parchment); }
+  #msg.err{ color: #e8a0a0; }
+  .co-notice{ margin: 6px 0 0; padding: 13px 15px; border: 1px solid rgba(212,175,106,.35); border-radius: 6px; background: rgba(212,175,106,.08); color: var(--parchment-dim); font-size: .84rem; line-height: 1.75; }
+  .co-notice b{ display: block; margin-bottom: 4px; color: var(--gold); font-weight: 500; }
+  .co-notice a{ color: var(--gold); }
+  .ship-note{ color: var(--parchment-dim); font-size: .82rem; line-height: 1.75; margin: 12px 0 0; }
+  .ship-note li{ margin: 4px 0; }
+  #paypal-box{ margin-top: 24px; display: none; }
+  #paypal-box.on{ display: block; }
+  .portone-ui-container{ background: #fff; border-radius: 8px; padding: 14px; }
+  .pay-head{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; color: var(--parchment-dim); font-size: .84rem; }
+  .pay-head button{ background: none; border: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+</style>
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand-mark">
+      <span class="en">Aethel&nbsp;Cataria</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="works.html">Works</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="mailto:hello@aethelcataria.com?subject=%5BAethel%20Cataria%5D%20Inquiry">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <p class="eyebrow">Checkout</p>
+    <h1>Checkout</h1>
+    <p class="desc">No account needed. We ship to the United States only.</p>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="co">
+      <div class="co-notice"><b>Test mode</b>Our payment provider is still reviewing this store, so PayPal is running in test mode and no real order can be placed yet. To order now, please email <a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a>.</div>
+
+      <h2>Your order</h2>
+      <div id="items"></div>
+      <div class="sum"><span>Items</span><span id="goods">$0.00</span></div>
+      <div class="sum"><span>Shipping to the US</span><span id="ship">—</span></div>
+      <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+
+      <ul class="ship-note">
+        <li>Sent from Seoul, South Korea by Korea Post EMS. Tracked, 5–12 business days.</li>
+        <li><b>Import duties and taxes are not included.</b> Since the US ended its duty-free allowance for small parcels, your package may be charged duty on arrival, which the recipient pays.</li>
+        <li>Prefer not to deal with customs? The same goods are on our <a href="https://www.etsy.com/shop/AethelCataria" target="_blank" rel="noopener">Etsy shop</a>.</li>
+      </ul>
+
+      <h2>Your details</h2>
+      <label for="name">Full name</label><input id="name" type="text" autocomplete="name">
+      <label for="email">Email (we send your order confirmation here)</label><input id="email" type="email" autocomplete="email">
+      <label for="phone">Phone (for the courier)</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000">
+
+      <h2>Shipping address (United States)</h2>
+      <label for="addr1">Street address</label><input id="addr1" type="text" autocomplete="address-line1">
+      <label for="addr2">Apartment, suite, etc. (optional)</label><input id="addr2" type="text" autocomplete="address-line2">
+      <div class="two">
+        <div><label for="city">City</label><input id="city" type="text" autocomplete="address-level2"></div>
+        <div><label for="state">State</label><select id="state" autocomplete="address-level1"></select></div>
+      </div>
+      <label for="zip">ZIP code</label><input id="zip" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" placeholder="12345">
+
+      <h2>Before you pay</h2>
+      <label class="agree"><input id="agree" type="checkbox"><span>I understand this ships from South Korea, that any import duties are paid by me on arrival, and I agree to the <a href="#returns">returns policy</a> below.</span></label>
+
+      <button id="go" class="btn btn-gold" type="button">Continue to PayPal</button>
+
+      <div id="paypal-box">
+        <div class="pay-head"><span id="pay-order"></span><button type="button" id="edit">Edit my details</button></div>
+        <div class="portone-ui-container"></div>
+      </div>
+
+      <p id="msg" role="status"></p>
+
+      <h2 id="returns">Returns &amp; refunds</h2>
+      <ul class="ship-note">
+        <li>Tell us within 14 days of delivery and send the item back unused in its original packaging. Return shipping is paid by you unless the item arrived damaged or wrong.</li>
+        <li>If an item arrives damaged or incorrect, email a photo to <a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a> and we will replace it or refund you in full, shipping included.</li>
+        <li>Refunds go back to your PayPal account within 5 business days of the return arriving.</li>
+        <li>Orders can be cancelled for a full refund any time before we hand the parcel to the post office.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-base" style="display:block;text-align:left;font-family:inherit;font-size:.8rem;line-height:1.9;letter-spacing:normal;text-transform:none;color:var(--parchment-dim)">
+    <div>
+      <strong style="color:var(--parchment);font-weight:500">Aethel Cataria</strong><br>
+      Kim Minhee, sole proprietor · Business Registration No. 631-06-03216 · Mail-order Sales Registration No. 2026-Seoul Gangbuk-0686 · Publisher Registration No. 2026-000040<br>
+      103-404, 8 Hancheon-ro 159-gil, Gangbuk-gu, Seoul, Republic of Korea · +82 10-5947-0297 · hello@aethelcataria.com
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© Aethel Cataria</span>
+    <span>Story &amp; art direction by Klara</span>
+  </div>
+</footer>
+
+<script data-goatcounter="https://aethelcataria.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<script>
+// ▼ 배포 전에 직접 채우는 값 (포트원 콘솔 > 연동 정보)
+var CONFIG = {
+  api: "https://aethelcataria-shop-api.aethelcataria.workers.dev",
+  storeId: "store-70377d26-d948-4f65-b831-aec802856066",
+  // 페이팔 채널키입니다. 포트원 콘솔에서 전체 값을 복사해 붙여 넣어 주세요.
+  paypalChannelKey: "PASTE-PAYPAL-CHANNEL-KEY-HERE"
+};
+
+// 달러 가격은 센트 단위입니다. (페이팔은 최소 단위로 금액을 받습니다.)
+// 서버(src/index.js)의 PRODUCTS 표와 반드시 같아야 합니다.
+var PRODUCTS = [
+  { id: "wall-calendar", name: "2027 Moon Phase Wall Calendar", cents: 2300, grams: 550 },
+  { id: "desk-calendar", name: "2027 Moon Phase Desk Calendar", cents: 1400, grams: 350 },
+  { id: "diary",         name: "Star Herbarium Diary 2027",     cents: 2900, grams: 650 }
+];
+var US_SHIPPING = [{ maxGrams: 1000, cents: 3500 }, { maxGrams: 2000, cents: 4800 }];
+
+var $ = function (id) { return document.getElementById(id); };
+var usd = function (c) { return "$" + (c / 100).toFixed(2); };
+var pre = new URLSearchParams(location.search);
+
+// 주 목록
+var STATES = ("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|" +
+  "DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|" +
+  "KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|" +
+  "MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|" +
+  "NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|" +
+  "SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|" +
+  "WV West Virginia|WI Wisconsin|WY Wyoming|PR Puerto Rico|VI U.S. Virgin Islands|GU Guam").split("|");
+$("state").innerHTML = '<option value="">Choose…</option>' + STATES.map(function (s) {
+  return '<option value="' + s.slice(0, 2) + '">' + s.slice(3) + "</option>";
+}).join("");
+
+$("items").innerHTML = PRODUCTS.map(function (p) {
+  var opts = ""; for (var i = 0; i <= 10; i++) opts += '<option value="' + i + '"' + (pre.get("item") === p.id && i === 1 ? " selected" : "") + ">" + i + "</option>";
+  return '<div class="row"><b>' + p.name + "<br><small>" + usd(p.cents) + '</small></b><select id="q-' + p.id + '">' + opts + "</select></div>";
+}).join("");
+
+function selected() {
+  return PRODUCTS.map(function (p) { return { id: p.id, qty: +$("q-" + p.id).value }; })
+    .filter(function (i) { return i.qty > 0; });
+}
+function shipCents(grams) {
+  for (var i = 0; i < US_SHIPPING.length; i++) if (grams <= US_SHIPPING[i].maxGrams) return US_SHIPPING[i].cents;
+  return null;
+}
+function refresh() {
+  var goods = 0, grams = 0;
+  selected().forEach(function (i) {
+    var p = PRODUCTS.find(function (x) { return x.id === i.id; });
+    goods += p.cents * i.qty; grams += p.grams * i.qty;
+  });
+  var ship = grams ? shipCents(grams) : 0;
+  $("goods").textContent = usd(goods);
+  $("ship").textContent = !grams ? "—" : (ship === null ? "Too heavy — email us" : usd(ship));
+  $("total").textContent = ship === null ? "—" : usd(goods + ship); // 표시용입니다. 실제 금액은 서버가 계산합니다.
+}
+$("items").addEventListener("change", refresh); refresh();
+
+function say(text, isErr) { $("msg").textContent = text; $("msg").className = isErr ? "err" : ""; }
+function post(path, body) {
+  return fetch(CONFIG.api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); });
+}
+
+function form() {
+  return {
+    name: $("name").value.trim(), email: $("email").value.trim(), phone: $("phone").value.trim(),
+    addr1: $("addr1").value.trim(), addr2: $("addr2").value.trim(),
+    city: $("city").value.trim(), state: $("state").value, zip: $("zip").value.trim()
+  };
+}
+
+function showForm(on) {
+  ["name", "email", "phone", "addr1", "addr2", "city", "state", "zip", "agree"].forEach(function (id) { $(id).disabled = !on; });
+  $("items").querySelectorAll("select").forEach(function (el) { el.disabled = !on; });
+  $("go").style.display = on ? "" : "none";
+  $("paypal-box").className = on ? "" : "on";
+  if (on) document.querySelector(".portone-ui-container").innerHTML = "";
+}
+$("edit").addEventListener("click", function () { showForm(true); say(""); });
+
+function complete(orderId) {
+  say("Confirming your payment…");
+  return post("/api/orders/complete", { orderId: orderId }).then(function (r) {
+    if (r.ok && r.status === "PAY_PENDING") {
+      say("Thank you. PayPal is still reviewing this payment. Order " + orderId + " — we will email you as soon as it clears.");
+    } else if (r.ok) {
+      say("Thank you! Your order is confirmed. Order " + orderId + " — a confirmation email is on its way.");
+    } else {
+      say((r.error || "We could not confirm the payment.") + " Please email hello@aethelcataria.com quoting order " + orderId + ".", true);
+      return;
+    }
+    $("paypal-box").className = "";
+  });
+}
+
+$("go").addEventListener("click", function () {
+  var items = selected();
+  var f = form();
+  if (!items.length) return say("Please choose at least one item.", true);
+  if (!$("agree").checked) return say("Please tick the box above to continue.", true);
+  if (!f.name) return say("Please enter your name.", true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return say("Please enter a valid email address.", true);
+  if (!f.addr1) return say("Please enter your street address.", true);
+  if (!f.city) return say("Please enter your city.", true);
+  if (!f.state) return say("Please choose your state.", true);
+  if (!/^\d{5}(-\d{4})?$/.test(f.zip)) return say("Please enter a 5-digit ZIP code.", true);
+
+  var btn = $("go"); btn.disabled = true; say("Preparing your order…");
+  post("/api/orders", {
+    currency: "USD", items: items, agree: true,
+    customer: { name: f.name, phone: f.phone, email: f.email },
+    shipping: { zip: f.zip, addr1: f.addr1, addr2: f.addr2, city: f.city, state: f.state }
+  }).then(function (o) {
+    if (!o.ok) throw new Error(o.error);
+    $("pay-order").textContent = "Order " + o.orderId + " · " + usd(o.total);
+    showForm(false);
+    say("");
+    return PortOne.loadPaymentUI({
+      uiType: "PAYPAL_SPB",
+      storeId: CONFIG.storeId, channelKey: CONFIG.paypalChannelKey,
+      paymentId: o.orderId, orderName: o.orderName,
+      totalAmount: o.total,          // 센트 단위입니다.
+      currency: "CURRENCY_USD",
+      customer: { fullName: f.name, email: f.email, phoneNumber: f.phone },
+      bypass: {
+        paypal_v2: {
+          style: { color: "gold", shape: "rect", label: "paypal", layout: "vertical" },
+          purchase_units: [{
+            shipping: {
+              name: { full_name: f.name },
+              address: {
+                address_line_1: f.addr1,
+                address_line_2: f.addr2 || undefined,
+                admin_area_2: f.city,    // 도시 — 없으면 페이팔 주문 생성이 실패합니다.
+                admin_area_1: f.state,   // 주
+                postal_code: f.zip,
+                country_code: "US"
+              }
+            }
+          }]
+        }
+      }
+    }, {
+      onPaymentSuccess: function () { complete(o.orderId); },
+      onPaymentFail: function (err) {
+        say((err && err.message) || "The payment did not go through. Please try again.", true);
+        showForm(true);
+      }
+    });
+  }).catch(function (e) {
+    say(e.message || "Something went wrong. Please try again.", true);
+    showForm(true);
+  }).then(function () { btn.disabled = false; });
+});
+</script>
+
+</body>
+</html>
