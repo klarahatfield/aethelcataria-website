@@ -56,6 +56,9 @@
   .co button.btn[disabled]{ opacity: .5; cursor: default; }
   #msg{ margin-top: 16px; font-size: .9rem; line-height: 1.7; text-align: center; color: var(--parchment); }
   #msg.err{ color: #e8a0a0; }
+  .co-notice{ margin: 6px 0 0; padding: 13px 15px; border: 1px solid rgba(212,175,106,.35); border-radius: 6px; background: rgba(212,175,106,.08); color: var(--parchment-dim); font-size: .84rem; line-height: 1.75; }
+  .co-notice b{ display: block; margin-bottom: 4px; color: var(--gold); font-weight: 500; }
+  .co-notice a{ color: var(--gold); }
 </style>
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 </head>
@@ -86,6 +89,8 @@
   </section>
   <section class="section" style="padding-top:10px">
     <div class="co">
+      <div class="co-notice"><b>테스트 결제 안내</b>현재 전자결제 심사가 진행 중이라 결제 모듈이 테스트 모드로 운영되고 있어요. 실제 결제와 배송은 심사가 끝난 뒤에 시작됩니다. 주문을 원하시면 <a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a>으로 문의해 주세요.</div>
+
       <h2>주문 상품</h2>
       <div id="items"></div>
       <div class="total"><span>결제 금액</span><span id="total">0원</span></div>
