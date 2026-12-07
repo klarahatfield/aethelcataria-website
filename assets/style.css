@@ -688,11 +688,6 @@ html[lang="ko"] .tb-popup-cta{ letter-spacing: .02em; }
   color: var(--parchment);
   max-width: 360px;
 }
-/* 영문 페이지: 푸터 제목이 한 줄로 들어가게 (2026-12-08) */
-html[lang="en"] .footer-cta h2{ max-width: none; }
-@media (min-width: 760px){
-  html[lang="en"] .footer-cta h2{ white-space: nowrap; }
-}
 .footer-cta a.mail{
   font-family: var(--font-body-en);
   font-style: italic;
