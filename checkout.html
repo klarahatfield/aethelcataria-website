@@ -106,7 +106,7 @@
       <h2>주문자 정보</h2>
       <label for="name">이름</label><input id="name" type="text" autocomplete="name">
       <label for="phone">연락처</label><input id="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel">
-      <label for="email">이메일 (주문 확인 메일을 보내 드려요)</label><input id="email" type="email" autocomplete="email">
+      <label for="email">이메일 (주문 확인용)</label><input id="email" type="email" autocomplete="email">
 
       <h2>배송 정보 (대한민국)</h2>
       <label for="zip">우편번호</label>
@@ -144,14 +144,14 @@
         <ul>
           <li><a href="world.html">세계관</a></li>
           <li><a href="works.html">작품</a></li>
-          <li><a href="citizen.html">정원 주민 등록하기</a></li>
+          <li><a href="citizen.html">정원 주민 등록</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Shop</h5>
         <ul>
           <li><a href="shop.html">스토어</a></li>
-          <li><a href="wholesale.html">도매·협업 안내</a></li>
+          <li><a href="wholesale.html">도매·협업</a></li>
           <li><a href="order.html">주문 조회</a></li>
         </ul>
       </div>
@@ -297,7 +297,13 @@ function complete(orderId) {
   say("결제를 확인하고 있어요…");
   return post("/api/orders/complete", { orderId: orderId }).then(function (r) {
     if (r.ok && r.status === "AWAITING_DEPOSIT") return showVbank(orderId, r.virtualAccount);
-    if (r.ok) { say("주문이 완료되었어요. 주문번호: " + orderId + " (주문 확인 메일을 보내 드려요)"); $("pay").style.display = "none"; }
+    if (r.ok) {
+      say("주문이 완료되었어요. 주문번호 " + orderId +
+          (r.mailed ? " · 주문 확인 메일을 보내 드렸어요."
+                    : " · 이 번호를 적어 두세요. 주문 조회에 쓰입니다.") +
+          "  →  주문 조회: aethelcataria.com/order.html");
+      $("pay").style.display = "none";
+    }
     else say(r.error || "결제 확인에 실패했어요. 문의해 주세요. 주문번호: " + orderId, true);
   });
 }

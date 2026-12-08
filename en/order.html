@@ -49,6 +49,12 @@
   .ol-meta{ color: var(--parchment-dim); font-size: .84rem; line-height: 1.9; margin-top: 4px; }
   .ol-help{ max-width: 560px; margin: 34px auto 0; color: var(--parchment-dim); font-size: .86rem; line-height: 1.9; text-align: center; }
   .ol-help a{ color: var(--gold); }
+  .ol-track{ margin-top:16px; background:rgba(212,175,106,.10); border:1px solid rgba(212,175,106,.3);
+    border-radius:6px; padding:16px 18px; }
+  .ol-track .lab{ font-family:var(--font-mono,monospace); font-size:.7rem; letter-spacing:.14em; color:var(--gold); }
+  .ol-track .no{ font-family:var(--font-mono,monospace); font-size:1.05rem; color:var(--parchment); margin-top:7px; letter-spacing:.04em; }
+  .ol-track .car{ font-size:.82rem; color:var(--parchment-dim); margin-top:4px; }
+  .ol-track a{ display:inline-block; margin-top:12px; color:var(--gold); font-size:.86rem; }
 </style>
 </head>
 <body>
@@ -169,7 +175,7 @@
   var API = "https://aethelcataria-shop-api.aethelcataria.workers.dev/api/orders/lookup";
   var $ = function(i){ return document.getElementById(i); };
   var L = {"PAID": "Paid", "PENDING": "Not paid yet", "AWAITING_DEPOSIT": "Awaiting deposit", "PAY_PENDING": "Awaiting approval", "AMOUNT_MISMATCH": "Needs checking"};
-  var T = {"won": "", "need": "Please enter both your order number and contact detail.", "loading": "Looking…", "none": "We could not find that order. Please check the number and contact detail.", "err": "We cannot check right now. Please try again in a moment.", "ship": "Shipping", "total": "Total", "ordered": "Ordered", "paid": "Paid", "to": "Ships to", "note": {"PAID": "Your payment came through. We will send it on as soon as it is ready.", "PENDING": "The payment has not gone through yet.", "AWAITING_DEPOSIT": "We are waiting for your deposit. We will start as soon as it arrives.", "PAY_PENDING": "The payment is awaiting approval. We will let you know once it clears.", "AMOUNT_MISMATCH": "We are checking the payment amount and will email you."}};
+  var T = {"trackLab": "TRACKING", "trackBtn": "Track parcel", "shipped": "shipped", "won": "", "need": "Please enter both your order number and contact detail.", "loading": "Looking…", "none": "We could not find that order. Please check the number and contact detail.", "err": "We cannot check right now. Please try again in a moment.", "ship": "Shipping", "total": "Total", "ordered": "Ordered", "paid": "Paid", "to": "Ships to", "note": {"PAID": "Your payment came through. We will send it on as soon as it is ready.", "PENDING": "The payment has not gone through yet.", "AWAITING_DEPOSIT": "We are waiting for your deposit. We will start as soon as it arrives.", "PAY_PENDING": "The payment is awaiting approval. We will let you know once it clears.", "AMOUNT_MISMATCH": "We are checking the payment amount and will email you."}};
   var form=$("olForm"), msg=$("olMsg"), box=$("olCard");
 
   function money(v, cur){
@@ -207,6 +213,14 @@
           '<div class="ol-top"><span class="ol-st">' + (L[d.status] || esc(d.status)) + '</span>' +
           '<span class="ol-no">' + esc(d.orderId) + '</span></div>' +
           '<p class="ol-note">' + (T.note[d.status] || "") + '</p>' +
+          (d.tracking
+            ? '<div class="ol-track"><p class="lab">' + T.trackLab + '</p>' +
+              '<p class="no">' + esc(d.tracking) + '</p>' +
+              '<p class="car">' + esc(d.carrier || "") +
+              (d.shippedAt ? ' · ' + T.shipped + ' ' + when(d.shippedAt) : '') + '</p>' +
+              (d.trackingUrl ? '<a href="' + esc(d.trackingUrl) + '" target="_blank" rel="noopener">' + T.trackBtn + ' →</a>' : '') +
+              '</div>'
+            : '') +
           '<div class="ol-rule"></div>' + lines +
           (d.shipping ? '<div class="ol-sum"><span>' + T.ship + '</span><span>' + money(d.shipping, d.currency) + '</span></div>' : '') +
           '<div class="ol-total"><span>' + T.total + '</span><span>' + money(d.total, d.currency) + '</span></div>' +

@@ -85,7 +85,7 @@
 
       <h2>Your details</h2>
       <label for="name">Full name</label><input id="name" type="text" autocomplete="name">
-      <label for="email">Email (we send your order confirmation here)</label><input id="email" type="email" autocomplete="email">
+      <label for="email">Email (for your order confirmation)</label><input id="email" type="email" autocomplete="email">
       <label for="phone">Phone (for the courier)</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000">
 
       <h2>Shipping address (United States)</h2>
@@ -225,9 +225,13 @@ function complete(orderId) {
   say("Confirming your payment…");
   return post("/api/orders/complete", { orderId: orderId }).then(function (r) {
     if (r.ok && r.status === "PAY_PENDING") {
-      say("Thank you. PayPal is still reviewing this payment. Order " + orderId + " — we will email you as soon as it clears.");
+      say("Thank you. PayPal is still reviewing this payment. Order " + orderId +
+          " — please keep this number. You can check it at aethelcataria.com/en/order.html");
     } else if (r.ok) {
-      say("Thank you! Your order is confirmed. Order " + orderId + " — a confirmation email is on its way.");
+      say("Thank you! Your order is confirmed. Order " + orderId +
+          (r.mailed ? " — a confirmation email is on its way."
+                    : " — please keep this number.") +
+          "  Check it any time at aethelcataria.com/en/order.html");
     } else {
       say((r.error || "We could not confirm the payment.") + " Please email hello@aethelcataria.com quoting order " + orderId + ".", true);
       return;
