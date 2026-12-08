@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Lookup · Aethel Cataria</title>
+<meta name="description" content="Check the status of your order with your order number and contact detail.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aethel Cataria · 에델 카타리아">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Order Lookup · Aethel Cataria">
+<meta property="og:url" content="https://aethelcataria.com/en/order.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="ko" href="https://aethelcataria.com/order.html">
+<link rel="alternate" hreflang="en" href="https://aethelcataria.com/en/order.html">
+<link rel="stylesheet" href="../assets/style.css?v=20261107b">
+<style>
+  .ol{ max-width: 560px; margin: 0 auto; }
+  .ol-form{ display: grid; gap: 16px; }
+  .ol-form label{
+    display: block; font-family: var(--font-mono, monospace);
+    font-size: .74rem; letter-spacing: .14em; color: var(--gold); margin-bottom: 8px;
+  }
+  .ol-form input{
+    width: 100%; background: rgba(0,0,0,.22);
+    border: 1px solid rgba(212,175,106,.3); border-radius: 4px;
+    color: var(--parchment); font-family: inherit; font-size: .95rem; padding: 13px 14px;
+  }
+  .ol-form input:focus{ outline: 2px solid rgba(212,175,106,.6); outline-offset: 1px; }
+  .ol-form .hint{ color: var(--parchment-dim); font-size: .8rem; line-height: 1.7; margin-top: 7px; }
+  .ol-form button{ width: 100%; }
+  .ol-msg{ margin-top: 18px; font-size: .9rem; line-height: 1.8; color: #e8b6b6; min-height: 1.2em; }
+  .ol-card{
+    margin-top: 30px; border: 1px solid rgba(212,175,106,.3);
+    border-radius: 8px; padding: 26px 24px; background: rgba(0,0,0,.16);
+  }
+  .ol-top{ display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .ol-no{ font-family: var(--font-mono, monospace); font-size: .82rem; letter-spacing: .06em; color: var(--parchment-dim); }
+  .ol-st{ font-family: var(--font-display-kr); font-size: 1.3rem; color: var(--gold); }
+  .ol-note{ color: var(--parchment-dim); font-size: .86rem; line-height: 1.8; margin-top: 10px; }
+  .ol-rule{ height: 1px; background: rgba(212,175,106,.22); margin: 20px 0; }
+  .ol-line{ display: flex; justify-content: space-between; gap: 14px; font-size: .9rem; color: var(--parchment); margin: 9px 0; }
+  .ol-line .q{ color: var(--parchment-dim); }
+  .ol-sum{ display: flex; justify-content: space-between; font-size: .86rem; color: var(--parchment-dim); margin: 7px 0; }
+  .ol-total{ display: flex; justify-content: space-between; font-size: 1.05rem; color: var(--parchment); margin-top: 12px; }
+  .ol-meta{ color: var(--parchment-dim); font-size: .84rem; line-height: 1.9; margin-top: 4px; }
+  .ol-help{ max-width: 560px; margin: 34px auto 0; color: var(--parchment-dim); font-size: .86rem; line-height: 1.9; text-align: center; }
+  .ol-help a{ color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand-mark">
+      <span class="en">Aethel&nbsp;Cataria</span>
+    </a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="world.html">World</a>
+      <a href="works.html">Works</a>
+      <a href="shop.html">Shop</a>
+      <a href="mailto:hello@aethelcataria.com?subject=%5BAethel%20Cataria%5D%20Inquiry">Contact</a>
+      <details class="lang-switch-wrap">
+        <summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg></summary>
+        <div class="lang-menu">
+          <a href="../order.html" lang="ko" hreflang="ko">한국어</a>
+          <a href="../jp/index.html" lang="ja" hreflang="ja">日本語</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <p class="eyebrow">Order</p>
+    <h1>Order Lookup</h1>
+    <p class="desc">Enter your order number and the contact detail you gave us.<br>We will show you what you ordered and where it stands.</p>
+  </section>
+
+  <section class="section" style="padding-top:28px">
+    <div class="ol">
+      <form class="ol-form" id="olForm" autocomplete="off">
+        <div>
+          <label for="olId">Order number</label>
+          <input id="olId" name="orderId" type="text" maxlength="40" placeholder="ACU-XXXXXX-XXXXXX" required>
+        </div>
+        <div>
+          <label for="olContact">Email or phone</label>
+          <input id="olContact" name="contact" type="text" maxlength="120" placeholder="name@example.com" required>
+          <p class="hint">It has to match what you entered at checkout. Email is the surest one.</p>
+        </div>
+        <button class="btn btn-gold" type="submit">Find my order</button>
+      </form>
+      <p class="ol-msg" id="olMsg" role="status" aria-live="polite"></p>
+      <div class="ol-card" id="olCard" hidden></div>
+    </div>
+    <p class="ol-help">Your order number is on the confirmation screen and in your confirmation email.<br>If you cannot find it, write to <a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-cta">
+      <h2>More from the garden?</h2>
+      <a class="btn btn-gold" href="https://page.stibee.com/subscriptions/526377" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="world.html">World</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="citizen.html">Become a Garden Resident</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="shop.html">View all stores</a></li>
+          <li><a href="order.html">Order Lookup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@aethelcataria.com">hello@aethelcataria.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Follow</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/aethel.cataria/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tumblbug.com/u/herbalist-cat-garden" target="_blank" rel="noopener">Tumblbug</a></li>
+          <li><a href="https://klarahatfield.itch.io/herbalist-cat-garden" target="_blank" rel="noopener">itch.io</a></li>
+          <li><a href="https://www.deviantart.com/klarahatfield/" target="_blank" rel="noopener">DeviantArt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Press</h5>
+        <ul>
+          <li><a href="../assets/docs/aethelcataria-brand-intro-en.pdf" target="_blank" rel="noopener">Brand Introduction (EN)</a></li>
+          <li><a href="../assets/docs/aethelcataria-brand-intro.pdf" target="_blank" rel="noopener">브랜드 소개서 (KR)</a></li>
+          <li><a href="../assets/docs/aethelcataria-brand-intro-jp.pdf" target="_blank" rel="noopener">ブランド紹介 (JP)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base store-footer">
+    <div>
+      <strong>Aethel Cataria</strong><br>
+      Kim Minhee, sole proprietor · Business Registration No. 631-06-03216 <a class="ftc" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6310603216" target="_blank" rel="noopener">Verify (Korea FTC)</a><br>
+      Mail-order Sales Registration No. 2026-Seoul Gangbuk-0686 (Gangbuk-gu Office) · Publisher Registration No. 2026-000040 · Hosting provider: GitHub, Inc.<br>
+      103-404, 8 Hancheon-ro 159-gil, Gangbuk-gu, Seoul 01040, Republic of Korea · +82 10-5947-0297 · hello@aethelcataria.com
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© Aethel Cataria</span>
+    <span>Story &amp; art direction by Klara</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = "https://aethelcataria-shop-api.aethelcataria.workers.dev/api/orders/lookup";
+  var $ = function(i){ return document.getElementById(i); };
+  var L = {"PAID": "Paid", "PENDING": "Not paid yet", "AWAITING_DEPOSIT": "Awaiting deposit", "PAY_PENDING": "Awaiting approval", "AMOUNT_MISMATCH": "Needs checking"};
+  var T = {"won": "", "need": "Please enter both your order number and contact detail.", "loading": "Looking…", "none": "We could not find that order. Please check the number and contact detail.", "err": "We cannot check right now. Please try again in a moment.", "ship": "Shipping", "total": "Total", "ordered": "Ordered", "paid": "Paid", "to": "Ships to", "note": {"PAID": "Your payment came through. We will send it on as soon as it is ready.", "PENDING": "The payment has not gone through yet.", "AWAITING_DEPOSIT": "We are waiting for your deposit. We will start as soon as it arrives.", "PAY_PENDING": "The payment is awaiting approval. We will let you know once it clears.", "AMOUNT_MISMATCH": "We are checking the payment amount and will email you."}};
+  var form=$("olForm"), msg=$("olMsg"), box=$("olCard");
+
+  function money(v, cur){
+    if(cur === "USD") return "$" + (v/100).toFixed(2);
+    return Number(v).toLocaleString("en-US") + T.won;
+  }
+  function when(iso){
+    if(!iso) return "";
+    return new Date(iso).toLocaleString("en-US", {year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  }
+  function esc(v){
+    return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var id = $("olId").value.trim(), contact = $("olContact").value.trim();
+    if(!id || !contact){ msg.textContent = T.need; return; }
+    msg.textContent = T.loading; box.hidden = true;
+    var btn = form.querySelector("button"); btn.disabled = true;
+
+    fetch(API, { method:"POST", headers:{"content-type":"application/json"},
+                 body: JSON.stringify({ orderId:id, contact:contact }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d.ok){ msg.textContent = T.none; return; }
+        msg.textContent = "";
+        var lines = d.lines.map(function(l){
+          return '<div class="ol-line"><span>' + esc(l.name) +
+                 ' <span class="q">x' + l.qty + '</span></span><span>' + money(l.price*l.qty, d.currency) + '</span></div>';
+        }).join("");
+        box.innerHTML =
+          '<div class="ol-top"><span class="ol-st">' + (L[d.status] || esc(d.status)) + '</span>' +
+          '<span class="ol-no">' + esc(d.orderId) + '</span></div>' +
+          '<p class="ol-note">' + (T.note[d.status] || "") + '</p>' +
+          '<div class="ol-rule"></div>' + lines +
+          (d.shipping ? '<div class="ol-sum"><span>' + T.ship + '</span><span>' + money(d.shipping, d.currency) + '</span></div>' : '') +
+          '<div class="ol-total"><span>' + T.total + '</span><span>' + money(d.total, d.currency) + '</span></div>' +
+          '<div class="ol-rule"></div>' +
+          '<p class="ol-meta">' + T.ordered + ' ' + when(d.createdAt) +
+          (d.paidAt ? '<br>' + T.paid + ' ' + when(d.paidAt) : '') +
+          '<br>' + T.to + ' ' + esc(d.recipient) + ' (' + esc(d.zip) + ')</p>';
+        box.hidden = false;
+      })
+      .catch(function(){ msg.textContent = T.err; })
+      .then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+<script data-goatcounter="https://aethelcataria.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
