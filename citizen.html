@@ -33,6 +33,7 @@
 .rz-row input::placeholder{color:var(--parchment-dim);opacity:.7}
 .rz-row input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .rz-row .btn{cursor:pointer;border:0;white-space:nowrap}
+.rz-submit{width:100%;margin-top:24px;cursor:pointer;border:0;justify-content:center;font-size:1rem;padding:16px}
 .rz-hint{font-size:.78rem;color:var(--parchment-dim);margin:12px 0 0;line-height:1.8;word-break:keep-all}
 .rz-done{margin-top:34px}
 .rz-done[hidden]{display:none}
@@ -176,7 +177,6 @@
         <label for="rzName">정원 장부에 적을 이름</label>
         <div class="rz-row">
           <input id="rzName" name="nick" type="text" maxlength="12" placeholder="별명 또는 이름 (12자까지)" required>
-          <button class="btn btn-gold" type="submit">등록증 발급받기</button>
         </div>
         <div class="rz-job">
           <label for="rzJob">직업 <em>선택 · 안 고르면 "정원 주민"이 돼요</em></label>
@@ -208,6 +208,7 @@
             </div>
           </div>
         </div>
+        <button class="btn btn-gold rz-submit" type="submit">등록증 발급받기</button>
         <p class="rz-hint">이름과 사진은 이 화면에서 등록증을 그리는 데만 쓰이고, 어디에도 저장되거나 전송되지 않아요. 사진은 서버로 올라가지 않아요.</p>
       </form>
       <div id="rzDone" class="rz-done" hidden>

@@ -35,6 +35,7 @@
 .rz-row input::placeholder{color:var(--parchment-dim);opacity:.7}
 .rz-row input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .rz-row .btn{cursor:pointer;border:0;white-space:nowrap}
+.rz-submit{width:100%;margin-top:24px;cursor:pointer;border:0;justify-content:center;font-size:1rem;padding:16px}
 .rz-hint{font-size:.78rem;color:var(--parchment-dim);margin:12px 0 0;line-height:1.8;word-break:normal}
 .rz-done{margin-top:34px}
 .rz-done[hidden]{display:none}
@@ -176,7 +177,6 @@
         <label for="rzName">Name for the garden ledger</label>
         <div class="rz-row">
           <input id="rzName" name="nick" type="text" maxlength="20" placeholder="Nickname or name (up to 20 characters)" required>
-          <button class="btn btn-gold" type="submit">Get my card</button>
         </div>
         <div class="rz-job">
           <label for="rzJob">Occupation <em>optional · if you skip it, you'll be a "Garden Resident"</em></label>
@@ -203,6 +203,7 @@
             </div>
           </div>
         </div>
+        <button class="btn btn-gold rz-submit" type="submit">Get my card</button>
         <p class="rz-hint">Your name and photo are used only to draw the card on this screen. Nothing is stored or sent anywhere, and your photo is never uploaded to a server.</p>
       </form>
       <div id="rzDone" class="rz-done" hidden>
