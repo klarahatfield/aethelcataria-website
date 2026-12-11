@@ -231,8 +231,11 @@ var CONFIG = {
   api: "https://aethelcataria-shop-api.aethelcataria.workers.dev",
   storeId: "store-70377d26-d948-4f65-b831-aec802856066",
   // 평소에는 KG이니시스를 씁니다. 주소 끝에 ?pg=kicc 를 붙이면 이지페이 결제창이 열립니다. (심사·테스트용)
+  // 2026-12-11 KG이니시스를 실연동으로 교체했습니다.
+  //   테스트로 되돌리려면 inicis 값을 아래 test 키로 바꾸면 됩니다.
+  //   inicis(test): channel-key-a149293f-79ac-4bea-bcf3-c1fe4cba0bd1
   channels: {
-    inicis: "channel-key-a149293f-79ac-4bea-bcf3-c1fe4cba0bd1",
+    inicis: "channel-key-5b632caf-0ecb-4b7f-a51f-b9d825ef78b1",
     kicc: "channel-key-92522fdd-b64c-4360-b532-c82218212c16"
   }
 };
