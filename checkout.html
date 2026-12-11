@@ -309,8 +309,8 @@ function complete(orderId) {
 // 결제 수단 안내 문구
 var HINTS = {
   CARD: "",
-  TRANSFER: "결제창에서 은행을 고르고 바로 이체하는 방식이에요.",
-  VIRTUAL_ACCOUNT: "주문자 전용 입금 계좌를 발급해 드려요. 발급 후 72시간 안에 입금해 주세요. 입금이 확인되면 발송을 준비합니다."
+  TRANSFER: "",
+  VIRTUAL_ACCOUNT: ""
 };
 function payMethod() { return document.querySelector('input[name="paymethod"]:checked').value; }
 function hint() {
