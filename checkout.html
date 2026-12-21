@@ -284,8 +284,17 @@ function bankName(code) { return BANKS[code] || code || "안내된 은행"; }
 
 function showVbank(orderId, va) {
   va = va || {};
-  var when = "";
-  if (va.expiredAt) { var d = new Date(va.expiredAt); if (!isNaN(d)) when = "<div>입금 기한 <b>" + d.toLocaleString("ko-KR") + "</b></div>"; }
+  var when = "", due = "";
+  if (va.expiredAt) {
+    var d = new Date(va.expiredAt);
+    if (!isNaN(d)) {
+      due = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" }).format(d);
+      when = "<div>입금 기한 <b>" + due + "</b></div>";
+    }
+  }
+  var notice = due
+    ? "<b>" + due + "</b>까지 입금해 주세요. 입금이 확인되면 발송을 준비해 드려요. 기한이 지나면 계좌가 사라지고 주문은 자동으로 취소됩니다."
+    : "입금이 확인되면 발송을 준비해 드려요. 기한 안에 입금되지 않으면 주문이 자동으로 취소됩니다.";
   $("msg").className = "";
   $("msg").innerHTML = '<div class="vbank"><h3>입금 계좌가 발급되었어요</h3>' +
     "<div>은행 <b>" + (va.bankName || bankName(va.bank)) + "</b></div>" +
@@ -293,7 +302,7 @@ function showVbank(orderId, va) {
     (va.remitteeName ? "<div>예금주 <b>" + va.remitteeName + "</b></div>" : "") +
     "<div>입금 금액 <b>" + $("total").textContent + "</b></div>" + when +
     "<div>주문번호 <b>" + orderId + "</b></div>" +
-    "<p style=\"margin:10px 0 0;font-size:.84rem\">입금이 확인되면 발송을 준비해 드려요. 기한 안에 입금되지 않으면 주문이 자동으로 취소됩니다.</p></div>";
+    "<p style=\"margin:10px 0 0;font-size:.84rem\">" + notice + "</p></div>";
   $("pay").style.display = "none";
 }
 
