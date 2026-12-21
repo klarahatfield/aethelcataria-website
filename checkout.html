@@ -285,7 +285,7 @@ function showVbank(orderId, va) {
   if (va.expiredAt) { var d = new Date(va.expiredAt); if (!isNaN(d)) when = "<div>입금 기한 <b>" + d.toLocaleString("ko-KR") + "</b></div>"; }
   $("msg").className = "";
   $("msg").innerHTML = '<div class="vbank"><h3>입금 계좌가 발급되었어요</h3>' +
-    "<div>은행 <b>" + bankName(va.bank) + "</b></div>" +
+    "<div>은행 <b>" + (va.bankName || bankName(va.bank)) + "</b></div>" +
     "<div>계좌번호 <b>" + (va.accountNumber || "결제창 안내 참고") + "</b></div>" +
     (va.remitteeName ? "<div>예금주 <b>" + va.remitteeName + "</b></div>" : "") +
     "<div>입금 금액 <b>" + $("total").textContent + "</b></div>" + when +
