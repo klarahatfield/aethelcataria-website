@@ -272,10 +272,13 @@ function post(path, body) {
 var BANKS = {
   KOOKMIN: "국민은행", SHINHAN: "신한은행", WOORI: "우리은행", HANA: "하나은행",
   NONGHYUP: "농협은행", NH_NONGHYUP: "농협은행", IBK: "기업은행", INDUSTRIAL_BANK_OF_KOREA: "기업은행",
-  SC: "SC제일은행", KDB: "산업은행", SUHYUP: "수협은행", CITI: "씨티은행",
+  SC: "SC제일은행", STANDARD_CHARTERED: "SC제일은행", KDB: "산업은행", SUHYUP: "수협은행", CITI: "씨티은행",
+  LOCAL_NONGHYUP: "지역농축협", KEXIM: "수출입은행", BANK_OF_KOREA: "한국은행",
+  KWANGJU: "광주은행", KFCC: "새마을금고", SHINHYUP: "신협", SAVINGS_BANK: "저축은행",
   POST: "우체국", KBANK: "케이뱅크", K_BANK: "케이뱅크", KAKAO: "카카오뱅크", KAKAO_BANK: "카카오뱅크",
   TOSS: "토스뱅크", TOSS_BANK: "토스뱅크", DAEGU: "대구은행", BUSAN: "부산은행",
-  GWANGJU: "광주은행", JEONBUK: "전북은행", KYONGNAM: "경남은행", JEJU: "제주은행", SAEMAUL: "새마을금고"
+  GWANGJU: "광주은행", JEONBUK: "전북은행", KYONGNAM: "경남은행", JEJU: "제주은행", SAEMAUL: "새마을금고",
+  DAEGU_IM: "아이엠뱅크"
 };
 function bankName(code) { return BANKS[code] || code || "안내된 은행"; }
 
