@@ -1003,7 +1003,11 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3{ text-wrap: balance; }
 
 /* ---------- 사업자 정보 푸터 (전 페이지 공통) ---------- */
 .footer-base.store-footer{
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 28px;
+  flex-wrap: wrap;
   text-align: left;
   font-family: inherit;
   font-size: .72rem;
@@ -1019,8 +1023,9 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3{ text-wrap: balance; }
 
 /* 이니시스·에스크로 결제 인증마크. 푸터 사업자정보 블록 맨 아래.
    공식 회색 버전(43x43)을 그대로 씁니다. 색을 임의로 바꾸면 안 됩니다. */
+.footer-base.store-footer > div:first-child{ flex: 1 1 420px; }
 .footer-base.store-footer .pay-mark{
-  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 0 0 auto;
 }
 .footer-base.store-footer .pay-mark a{
   display: inline-flex; margin-right: 0; line-height: 0;
