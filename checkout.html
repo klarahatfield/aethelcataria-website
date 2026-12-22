@@ -254,8 +254,10 @@ var CONFIG = {
 var PRODUCTS = [
   { id: "wall-calendar", name: "2027 달 위상 일러스트 벽걸이 캘린더", price: 28000 },
   { id: "desk-calendar", name: "2027 달 위상 일러스트 탁상 캘린더", price: 17000 },
-  { id: "diary", name: "[2027] 별의 약초도감 다이어리", price: 35000 }
-];
+  { id: "diary", name: "[2027] 별의 약초도감 다이어리", price: 35000 },
+  // 책은 2027-01-30 00:00(한국 시간)부터 주문서에 나타납니다. (서버도 같은 시각 전에는 주문을 받지 않아요)
+  { id: "book", name: "에델 카타리아 1 · 약초사 고양이의 비밀정원", price: 18000, opensAt: "2027-01-30T00:00:00+09:00" }
+].filter(function (p) { return !p.opensAt || Date.now() >= new Date(p.opensAt).getTime() || /[?&]preview=sale/.test(location.search); });
 var $ = function (id) { return document.getElementById(id); };
 var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
 var pre = new URLSearchParams(location.search);
