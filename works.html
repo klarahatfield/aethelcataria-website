@@ -117,6 +117,14 @@
     object-fit: cover;
     display: block;
   }
+  #handkerchief .work-detail-media{ width: 100%; }
+  .flip-media{ position: relative; width: 100%; aspect-ratio: 1; }
+  #handkerchief-flip-btn{ border: 1px solid var(--gold); cursor: pointer; }
+  .flip-media img{ position: absolute; inset: 0; transition: opacity .45s ease; }
+  .flip-media .flip-b{ opacity: 0; }
+  .flip-media.is-flipped .flip-b{ opacity: 1; }
+  .flip-note{ font-size: .76rem; color: var(--parchment-dim); margin: 14px 0 0; }
+  @media (prefers-reduced-motion: reduce){ .flip-media img{ transition: none; } }
   @media (max-width: 720px){
     .work-detail.has-media{ grid-template-columns: 1fr; }
     .work-detail-media{
@@ -292,6 +300,36 @@
 
     <hr class="div">
 
+    <div class="work-detail has-media" id="handkerchief">
+      <div class="work-detail-media"><div class="flip-media" id="handkerchief-flip">
+        <img src="assets/images/work-handkerchief.jpg" alt="두 손으로 펼쳐 든 약초 화분 그림 손수건" width="1000" height="1000" loading="lazy">
+        <img class="flip-b" src="assets/images/work-handkerchief-flip.jpg" alt="" width="1000" height="1000" loading="lazy">
+      </div></div>
+      <div class="work-detail-text">
+      <div class="work-detail-head">
+        <span class="work-detail-icon"><svg xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#icon-cottage2" xlink:href="#icon-cottage2"/></svg></span>
+        <div>
+          <p class="work-detail-kicker">Handkerchief · Coming soon</p>
+          <h2>평범한 약초 화분 손수건</h2>
+          <p class="en-title">Just an Ordinary Herb Pot</p>
+        </div>
+      </div>
+      <p class="body">금잔화와 데이지, 세이지와 라벤더를 가득 심은 화분을 손수건 한 장에 담았습니다. 바바 말로는 아주 평범한 화분이라고 해요. 그래도 꼭 한 번, 거꾸로 들어 봐 주세요.</p>
+      <ul class="spec-list">
+        <li><span class="k">사이즈</span><span class="v">50×50cm (예정)</span></li>
+        <li><span class="k">소재</span><span class="v">면 100% (예정)</span></li>
+        <li><span class="k">Status</span><span class="v">샘플 제작 준비 중</span></li>
+      </ul>
+      <div class="work-detail-cta">
+        <button type="button" class="btn btn-gold" id="handkerchief-flip-btn" aria-pressed="false">손수건 뒤집어 보기</button>
+        <a class="btn btn-outline" href="https://page.stibee.com/subscriptions/526377" target="_blank" rel="noopener">소식 받아 보기</a>
+      </div>
+      <p class="flip-note">제작 예정 이미지예요. 실제 색상과 크기는 조금 다를 수 있습니다.</p>
+      </div>
+    </div>
+
+    <hr class="div">
+
     <div class="work-detail has-media" id="emoticon">
       <div class="work-detail-media" style="background:#F3EADB"><img src="assets/images/emoticon-hello.png" alt="앞발을 들어 인사하는 바바 이모티콘 시안" loading="lazy"></div>
       <div class="work-detail-text">
@@ -444,6 +482,23 @@
         async src="//gc.zgo.at/count.js"></script>
 
 <script src="assets/funding-phase.js"></script>
+
+<script>
+(function(){
+  var box = document.getElementById('handkerchief-flip'), btn = document.getElementById('handkerchief-flip-btn');
+  if(!box || !btn) return;
+  var img = box.querySelectorAll('img');
+  btn.addEventListener('click', function(){
+    var on = box.classList.toggle('is-flipped');
+    btn.setAttribute('aria-pressed', on);
+    var r = box.getBoundingClientRect();
+    if(r.top < 0 || r.bottom > window.innerHeight) box.scrollIntoView({ block: 'center' });
+    btn.textContent = on ? '화분으로 되돌리기' : '손수건 뒤집어 보기';
+    img[0].alt = on ? '' : '두 손으로 펼쳐 든 약초 화분 그림 손수건';
+    img[1].alt = on ? '뒤집은 손수건에 나타난, 화분 모자와 안경을 쓴 고양이 바바의 얼굴' : '';
+  });
+})();
+</script>
 
 <!-- 카카오톡 채널 채팅 버튼 -->
 <a class="kakao-float" href="https://pf.kakao.com/_YXvxaX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 문의하기">
