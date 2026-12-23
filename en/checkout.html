@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=20261221">
+<link rel="stylesheet" href="../assets/style.css?v=20261107b">
 <style>
   .co{ max-width: 640px; margin: 0 auto; padding: 0 20px; }
   .co h2{ font-family: var(--font-display-kr); font-weight: 400; font-size: 1.15rem; color: var(--gold); margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,106,.25); }
@@ -76,7 +76,7 @@
       <div class="total"><span>Total</span><span id="total">$0.00</span></div>
 
       <ul class="ship-note">
-        <li>Sent from Seoul, South Korea by Korea Post EMS. Tracked, 5–12 business days.</li>
+        <li>Sent from Seoul, South Korea by Korea Post K-Packet. Tracked; delivery usually takes about 1–2 weeks.</li>
         <li><b>Import duties and taxes are not included.</b> Since the US ended its duty-free allowance for small parcels, your package may be charged duty on arrival, which the recipient pays.</li>
       </ul>
 
@@ -153,7 +153,7 @@ var PRODUCTS = [
   { id: "desk-calendar", name: "2027 Moon Phase Desk Calendar", cents: 1400, grams: 350 },
   { id: "diary",         name: "Star Herbarium Diary 2027",     cents: 2900, grams: 650 }
 ];
-var US_SHIPPING = [{ maxGrams: 1000, cents: 3500 }, { maxGrams: 2000, cents: 4800 }];
+var US_SHIPPING = [{ maxGrams: 300, cents: 1100 }, { maxGrams: 400, cents: 1300 }, { maxGrams: 500, cents: 1500 }, { maxGrams: 600, cents: 1700 }, { maxGrams: 800, cents: 2100 }, { maxGrams: 1000, cents: 2500 }, { maxGrams: 1500, cents: 3600 }, { maxGrams: 2000, cents: 4700 }];
 
 var $ = function (id) { return document.getElementById(id); };
 var usd = function (c) { return "$" + (c / 100).toFixed(2); };
